@@ -1,0 +1,43 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv/
+env/
+
+# Environment & secrets (CRITICAL)
+.env
+.env.local
+.env.*.local
+
+# Local tool config
+.python-version
+
+# IDE/OS junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Test & lint caches
+.pytest_cache/
+.coverage
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# Logs
+*.log
+logs/
+
+# Distribution / packaging
+*.tar.gz
+*.whl
