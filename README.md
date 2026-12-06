@@ -3,7 +3,7 @@
 [![Python](https://img.shields.io/badge/Python-3.14+-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.68+-red.svg)](https://streamlit.io/)
 [![LangGraph](https://img.shields.io/badge/LangGraph-1.2+-orange.svg)](https://langchain-ai.github.io/langgraph/)
-[![Gemini](https://img.shields.io/badge/Gemini-2.5_Flash-4285F4.svg)](https://deepmind.google/technologies/gemini/)
+[![LLM](https://img.shields.io/badge/LLM-Google_Gemini-4285F4.svg)](https://deepmind.google/technologies/gemini/)
 
 An **autonomous multi-step research agent** that searches the web, extracts primary sources, synthesizes structured reports, and self-critiques for quality — all in a polished Streamlit UI.
 
@@ -33,8 +33,8 @@ DeepLens runs a **4-stage LangGraph pipeline**:
 |-------|-----------|-------------|
 | **1. Search** | `web_search` (Tavily) | Queries recent web sources (30-day priority, fallback to all-time) |
 | **2. Extract** | `scrape_url` (curl_cffi + BeautifulSoup) | Scrapes top-ranked URL, strips boilerplate, returns clean text |
-| **3. Synthesize** | `writer_chain` (Gemini 2.5 Flash) | Writes structured report: Intro → Key Findings (≥3) → Conclusion → Sources |
-| **4. Verify** | `critic_chain` (Gemini 2.5 Flash, structured output) | Scores 1–10, lists strengths/improvements, verdict; loops back to writer if score < 6 |
+| **3. Synthesize** | `writer_chain` (Gemini) | Writes structured report: Intro → Key Findings (≥3) → Conclusion → Sources |
+| **4. Verify** | `critic_chain` (Gemini, structured output) | Scores 1–10, lists strengths/improvements, verdict; loops back to writer if score < 6 |
 
 ```mermaid
 graph LR
@@ -141,7 +141,7 @@ Increase `MAX_DRAFTS` to enable iterative refinement.
 | Layer | Technology |
 |-------|------------|
 | Orchestration | LangGraph (StateGraph) |
-| LLM | Google Gemini 2.5 Flash |
+| LLM | Google Gemini |
 | Search | Tavily API |
 | Scraping | curl_cffi (Chrome impersonation) + BeautifulSoup |
 | UI | Streamlit + Custom CSS |
